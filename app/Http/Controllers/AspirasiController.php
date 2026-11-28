@@ -30,14 +30,12 @@ class AspirasiController extends Controller
             return response()->json([
                 'valid' => true,
                 'nama' => $nama,
-                'debug' => $data,
             ]);
         }
 
         return response()->json([
             'valid' => false,
             'message' => $data['message'] ?? 'NIM tidak ditemukan.',
-            'debug' => $data,
         ]);
     }
 
@@ -115,7 +113,7 @@ class AspirasiController extends Controller
             });
         }
 
-        $aspirasis = $query->latest()->paginate(20);
+        $aspirasis = $query->latest()->paginate(20)->withQueryString();
         $stats = [
             'total' => Aspirasi::count(),
             'diterima' => Aspirasi::where('status', 'diterima')->count(),
@@ -124,7 +122,7 @@ class AspirasiController extends Controller
             'selesai' => Aspirasi::where('status', 'selesai')->count(),
         ];
 
-        return view('aspirasi.admin', compact('aspirasis', 'stats'));
+        return view('aspirasi.admin', compact('aspirasis', 'stats', 'request'));
     }
 
     public function adminUpdate(Request $request, Aspirasi $aspirasi)

@@ -10,7 +10,9 @@ Route::prefix('aspirasi')->name('aspirasi.')->group(function () {
     Route::post('/', [AspirasiController::class, 'store'])->name('store');
     Route::get('/sukses/{aspirasi}', [AspirasiController::class, 'sukses'])->name('sukses');
     Route::get('/tracking', [AspirasiController::class, 'tracking'])->name('tracking');
-    Route::post('/verify-nim', [AspirasiController::class, 'verifyNim'])->name('verify-nim');
+    Route::post('/verify-nim', [AspirasiController::class, 'verifyNim'])
+        ->middleware('throttle:30,1')
+        ->name('verify-nim');
 });
 
 Route::prefix('admin/aspirasi')->name('admin.aspirasi.')->group(function () {
